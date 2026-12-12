@@ -19,8 +19,13 @@
 package org.apache.tomcat.maven.plugin.tomcat;
 
 import org.apache.maven.plugin.MojoExecutionException;
+import org.apache.maven.plugins.annotations.Component;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.settings.Server;
+import org.apache.maven.settings.building.SettingsProblem;
+import org.apache.maven.settings.crypto.DefaultSettingsDecryptionRequest;
+import org.apache.maven.settings.crypto.SettingsDecrypter;
+import org.apache.maven.settings.crypto.SettingsDecryptionResult;
 import org.apache.tomcat.maven.common.deployer.TomcatManager;
 
 
@@ -103,6 +108,12 @@ public abstract class AbstractCatalinaMojo extends AbstractTomcatMojo {
     @Parameter(defaultValue = "${plugin.version}", required = true, readonly = true)
     private String version;
 
+    /**
+     * Decrypts passwords stored encrypted in settings.xml (see settings-security.xml).
+     */
+    @Component
+    private SettingsDecrypter settingsDecrypter;
+
     // ----------------------------------------------------------------------
     // Fields
     // ----------------------------------------------------------------------
@@ -145,7 +156,7 @@ public abstract class AbstractCatalinaMojo extends AbstractTomcatMojo {
      * Gets the Tomcat manager wrapper object configured for this goal.
      *
      * @return the Tomcat manager wrapper object
-     * 
+     *
      * @throws org.apache.maven.plugin.MojoExecutionException if there was a problem obtaining the authentication
      *                                                            details
      */
@@ -173,6 +184,18 @@ public abstract class AbstractCatalinaMojo extends AbstractTomcatMojo {
                 if (s == null) {
                     throw new MojoExecutionException(
                             messagesProvider.getMessage("AbstractCatalinaMojo.unknownServer", server));
+                }
+
+                // decrypt password if it is stored encrypted in settings.xml
+                if (settingsDecrypter != null) {
+                    SettingsDecryptionResult result =
+                            settingsDecrypter.decrypt(new DefaultSettingsDecryptionRequest(s));
+                    for (SettingsProblem problem : result.getProblems()) {
+                        getLog().warn(problem.getMessage(), problem.getException());
+                    }
+                    if (result.getServer() != null) {
+                        s = result.getServer();
+                    }
                 }
 
                 // derive username
