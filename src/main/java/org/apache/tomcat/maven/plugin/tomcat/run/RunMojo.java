@@ -129,7 +129,7 @@ public class RunMojo extends AbstractRunMojo {
     private boolean useTestClasspath;
 
     /**
-     * Additional optional directories to add to the embedded tomcat classpath.
+     * Additional optional directories to add to the webapp classpath (mapped to /WEB-INF/classes).
      *
      * @since 2.0
      */
@@ -345,6 +345,23 @@ public class RunMojo extends AbstractRunMojo {
                 DirResourceSet otherClassesResources = new DirResourceSet(context.getResources(), "/WEB-INF/classes",
                         buildDirectoryFile.getAbsolutePath(), "/");
                 context.getResources().addPreResources(otherClassesResources);
+            }
+
+            if (additionalClasspathDirs != null) {
+                for (String additionalDirectory : additionalClasspathDirs) {
+                    File additionalDirectoryFile = new File(additionalDirectory);
+                    if (!additionalDirectoryFile.isAbsolute()) {
+                        additionalDirectoryFile = new File(project.getBasedir(), additionalDirectory);
+                    }
+                    if (!additionalDirectoryFile.isDirectory()) {
+                        getLog().warn("additionalClasspathDir is not a directory: " +
+                                additionalDirectoryFile.getAbsolutePath());
+                        continue;
+                    }
+                    getLog().debug("Adding additional classpath dir: " + additionalDirectoryFile.getAbsolutePath());
+                    context.getResources().addPreResources(new DirResourceSet(context.getResources(),
+                            "/WEB-INF/classes", additionalDirectoryFile.getAbsolutePath(), "/"));
+                }
             }
 
             /* Support the maven-war-plugin's webResources configuration to add resources */

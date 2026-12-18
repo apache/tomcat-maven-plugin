@@ -47,6 +47,8 @@ public abstract class AbstractSimpleWarProjectIT extends AbstractWarProjectIT {
         final String responseBody = executeVerifyWithGet();
         assertNotNull("Received message body must not be null.", responseBody);
         assertContains("Response must match expected content.", "It works !!", responseBody);
+        assertContains("additionalClasspathDirs must be on the webapp classpath.", "extra classes dir works",
+                responseBody);
 
         assertTrue("Tomcat folder should exist in target folder of project at " + webappHome,
                 new File(webappHome, "target/tomcat").exists());
