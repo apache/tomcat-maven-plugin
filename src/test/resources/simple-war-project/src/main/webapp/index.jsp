@@ -15,3 +15,4 @@
   limitations under the License.
 --%>
 It works !!
+<%= Thread.currentThread().getContextClassLoader().getResource("extra.properties") != null ? "extra classes dir works" : "extra classes dir missing" %>

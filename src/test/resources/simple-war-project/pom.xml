@@ -62,6 +62,9 @@
                             <port>${its.http.port}</port>
                             <ajpPort>${its.ajp.port}</ajpPort>
                             <path>/</path>
+                            <additionalClasspathDirs>
+                                <additionalClasspathDir>src/main/extra-classes</additionalClasspathDir>
+                            </additionalClasspathDirs>
                             <systemProperties>
                                 <com.sun.management.jmxremote.ssl>false</com.sun.management.jmxremote.ssl>
                             </systemProperties>
