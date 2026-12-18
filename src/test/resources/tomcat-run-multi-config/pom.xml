@@ -59,6 +59,7 @@
                             <port>${its.http.port}</port>
                             <httpsPort>${its.https.port}</httpsPort>
                             <keystoreFile>${basedir}/src/test/keystore</keystoreFile>
+                            <keystorePass>changeit</keystorePass>
                             <ajpPort>${its.ajp.port}</ajpPort>
                             <uriEncoding>UTF-8</uriEncoding>
                             <systemProperties>

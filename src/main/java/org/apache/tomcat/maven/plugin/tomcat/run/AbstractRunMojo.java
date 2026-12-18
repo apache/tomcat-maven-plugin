@@ -1081,7 +1081,6 @@ public abstract class AbstractRunMojo extends AbstractTomcatMojo {
                 }
                 if (keystorePass != null) {
                     certificate.setCertificateKeystorePassword(keystorePass);
-                    httpsConnector.setProperty("keystorePass", keystorePass);
                 }
                 if (keystoreType != null) {
                     certificate.setCertificateKeystoreType(keystoreType);
