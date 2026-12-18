@@ -81,6 +81,12 @@ try
         return false;
     }
 
+    if (!contents.contains("org/apache/commons/lang3/StringUtils.class") )
+    {
+        System.err.println( "extraDependencies content is missing." );
+        return false;
+    }
+
     jar.close();
 
     System.err.println( "Starting Tomcat from: " + new File( basedir, "target" ).getAbsolutePath() );

@@ -281,7 +281,7 @@ public abstract class AbstractStandaloneWarMojo extends AbstractExecWarMojo {
     protected Artifact resolveDependencyArtifact(String groupId, String artifactId, String version, String type,
             String classifier) throws ArtifactResolutionException, IOException {
         org.eclipse.aether.artifact.Artifact aetherArtifact = new DefaultArtifact(groupId, artifactId,
-                classifier != null && !classifier.isEmpty() ? classifier : type, type, version);
+                classifier != null && !classifier.isEmpty() ? classifier : "", type, version);
 
         ArtifactRequest req = new ArtifactRequest();
         req.setArtifact(aetherArtifact);

@@ -663,7 +663,7 @@ public abstract class AbstractExecWarMojo extends AbstractTomcatMojo {
             throws MojoExecutionException {
         try {
             org.eclipse.aether.artifact.Artifact aetherArtifact = new DefaultArtifact(groupId, artifactId,
-                    classifier != null && !classifier.isEmpty() ? classifier : type, type, version);
+                    classifier != null && !classifier.isEmpty() ? classifier : "", type, version);
 
             ArtifactRequest req = new ArtifactRequest();
             req.setArtifact(aetherArtifact);

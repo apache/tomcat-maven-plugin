@@ -52,6 +52,13 @@
                             <path>foo</path>
                             <serverXml>${basedir}/src/main/tomcatconf/server.xml</serverXml>
                             <enableNaming>true</enableNaming>
+                            <extraDependencies>
+                                <extraDependency>
+                                    <groupId>org.apache.commons</groupId>
+                                    <artifactId>commons-lang3</artifactId>
+                                    <version>3.17.0</version>
+                                </extraDependency>
+                            </extraDependencies>
                         </configuration>
                     </execution>
                 </executions>
